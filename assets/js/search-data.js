@@ -16,6 +16,20 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/publications/";
           },
+        },{id: "nav-news",
+          title: "News",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/news/";
+          },
+        },{id: "nav-fuxiao",
+          title: "FuXiao",
+          description: "Meet our little gray tabby, the kitten who follows your cursor.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/fuxiao/";
+          },
         },{id: "post-a-post-with-plotly-js",
         
           title: "a post with plotly.js",

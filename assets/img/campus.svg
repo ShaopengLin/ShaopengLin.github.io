@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 275" fill="none" stroke="#7798b6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="lancet">
+      <path d="M0 20V6Q0 3 4 0Q8 3 8 6V20Z" fill="#c6d9e8"/>
+      <path d="M4 5V20M0 11H8" stroke-width=".9"/>
+    </g>
+    <g id="bay">
+      <path d="M0 65V0H31V65M0 33H31M0 36H31"/>
+      <use href="#lancet" x="6" y="7"/><use href="#lancet" x="17" y="7"/>
+      <use href="#lancet" x="6" y="41"/><use href="#lancet" x="17" y="41"/>
+    </g>
+    <g id="spire" fill="#e3edf6">
+      <path d="M-4 64V32L-6 29L-4 27L0 2L4 27L6 29L4 32V64M-4 32H4M-4 27H4M0 37V51"/>
+    </g>
+    <g id="elm">
+      <path fill="#d4e5ee" d="M-1 76Q-12 84-18 76Q-30 77-28 67Q-39 64-33 54Q-40 47-30 43Q-32 32-25 31Q-29 22-19 19Q-19 10-10 11Q-6-3 4 3Q15-1 16 12Q27 12 24 24Q34 27 30 37Q39 40 34 50Q40 61 30 64Q29 73 20 72Q15 83-1 76Z"/>
+      <path d="M0 99L-1 23M-1 65L-19 48M-11 56L-12 39M0 54L17 34M8 45L9 28M-1 38L-10 28M0 71L19 54M-27 43Q-23 37-18 39M11 61Q18 61 19 56M0 14Q1 9 7 12"/>
+    </g>
+    <g id="shrub">
+      <path fill="#e0ecf3" d="M-3 35Q-7 27 1 24Q-1 16 8 16Q13 7 20 11Q20 2 30 3Q40-4 45 7Q57 6 58 17Q66 12 70 20Q83 19 84 36"/>
+      <path d="M10 24Q14 19 18 23Q22 15 28 19M36 10Q40 8 43 13M45 24Q52 21 52 28"/>
+    </g>
+  </defs>
+  <!-- Distant roof and the stone archway -->
+  <g opacity=".65">
+    <path d="M0 184H204L259 218H339L370 259V277H0" fill="#e3edf5"/>
+    <path d="M185 207H221L240 238L260 222L277 236H334L344 251M211 212L229 239M213 235H318M252 218V202H258V218M296 218V200H302V218"/>
+  </g>
+  <g fill="#e8f0f7">
+    <path d="M0 172H166L203 207V276H0Z"/>
+    <path fill="#cfdfec" d="M0 172H175L196 203H0ZM0 178H179M0 199H192"/>
+    <path d="M0 205H200V211H0M160 276V202L179 172L198 202V276M156 205L179 167L202 205M161 236H198"/>
+  </g>
+  <use href="#bay" x="129" y="211"/><use href="#bay" x="14" y="211"/>
+  <use href="#lancet" x="169" y="208"/><use href="#lancet" x="181" y="208"/>
+  <path d="M171 196L179 183L187 196M179 164V158M166 270V249H192V270M179 249V270"/>
+  <g fill="#e6f0f8">
+    <path d="M50 275V109L63 95H123V275"/>
+    <path fill="#d0e2ef" d="M50 276V108L65 98V276M52 143L64 137M52 150L64 144M52 198L64 194"/>
+    <path d="M48 108V94L54 91V98L59 95V88L66 85V92H72V85H81V92H89V85H98V92H106V85H116V92H124V104H65ZM64 108H123M64 177H124V181H64ZM64 208H124V212H64"/>
+    <path d="M69 173V126Q69 116 79 112Q89 116 89 126V173ZM98 173V126Q98 116 108 112Q118 116 118 126V173Z" fill="#cddeec"/>
+    <path d="M73 171V132Q79 114 85 132V171M79 130V171M102 171V132Q108 114 114 132V171M108 130V171M70 141H89M98 141H118"/>
+    <path d="M74 275V250Q75 229 94 219Q113 229 114 250V275M78 275V251Q79 233 94 224Q109 233 110 251V275" fill="#d1e1ed"/>
+    <path d="M65 147H59V205H56V275H70V205H68V148ZM124 147H119V205H117V275H131V205H128V148Z"/>
+    <use href="#spire" x="49" y="57"/><use href="#spire" x="64" y="44"/><use href="#spire" x="124" y="44"/>
+    <use href="#lancet" x="77" y="185"/><use href="#lancet" x="102" y="185"/>
+    <path d="M88 198V188H95M96 163H93M70 191H74M53 164H60M120 210H125M85 214H90M117 221H120"/>
+  </g>
+  <use href="#elm" transform="translate(10 117) scale(1.6)"/>
+  <use href="#elm" transform="translate(226 181) scale(1.05)"/>
+  <use href="#elm" transform="translate(264 213) scale(.7)"/>
+  <use href="#shrub" transform="translate(0 219) scale(1.7)"/>
+  <use href="#shrub" x="127" y="244"/><use href="#shrub" x="209" y="242"/>
+  <use href="#shrub" transform="translate(276 248) scale(.88)"/>
+  <use href="#shrub" transform="translate(338 252) scale(.75)"/>
+  <path d="M157 85q7-2 11 4q3-9 11-10M189 63q6 0 8 4q2-6 7-6M144 117q6 0 8 4q3-6 8-6" stroke-width="2"/>
+</svg>

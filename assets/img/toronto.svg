@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 275" fill="none" stroke="#7798b6" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="windows" width="7" height="9" patternUnits="userSpaceOnUse">
+      <path d="M2 3v3" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="floors" width="8" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 3h8" stroke-width="1"/>
+    </pattern>
+    <g id="tower">
+      <path fill="#e0ebf4" d="M0 130V10H7V5H12V0H25V5H30V10H37V130"/>
+      <path d="M4 130V15H33V130" fill="url(#windows)"/>
+    </g>
+    <g id="block">
+      <path fill="#e5eff7" d="M0 130V6L30 0L39 5V130Z"/>
+      <path fill="url(#floors)" d="M0 7H30V130H0ZM34 9V130"/>
+    </g>
+    <g id="tree">
+      <path fill="#d6e6f0" d="M0 69Q-9 76-14 69Q-26 74-27 62Q-37 61-34 49Q-45 41-33 34Q-37 22-25 20Q-28 8-15 10Q-8-5 4 4Q15-1 20 13Q31 11 30 24Q44 30 36 41Q44 49 33 56Q35 67 21 66Q18 77 0 69Z"/>
+      <path d="M0 87V25M0 45L-13 28M0 61L-21 43M-12 50L-14 42M0 60L22 32M11 45L12 27M0 69L19 54M13 21Q19 17 20 23M-29 37Q-25 30-21 35M17 52Q23 44 28 51"/>
+    </g>
+  </defs>
+  <g opacity=".6">
+    <path d="M39 275V250H64V230H75V220H92V245H123V212H141V184H170V204H182V173H209V189H253V163H268V178H292V146H316V201H350V175H381V126H413V101H440V275" fill="#cfdfed"/>
+    <use href="#tower" transform="translate(153 192) scale(.7)"/>
+    <use href="#block" transform="translate(224 178) scale(.85)"/>
+    <use href="#tower" transform="translate(356 141) scale(.95 1.1)"/>
+  </g>
+  <!-- CN Tower -->
+  <g fill="#e4eef7">
+    <path d="M313 23V46M311 73V47H315V73M310 93V71H316V93M307 100L308 87H318L319 100"/>
+    <path d="M299 275Q307 185 308 113H318Q319 185 327 275Z"/>
+    <path d="M306 275L312 114H314L319 275M309 155H317"/>
+    <path d="M301 95H325L326 101H300ZM293 101H333L330 108L323 112L320 117H306L303 112L296 108Z"/>
+    <path fill="#aac4db" d="M294 103H332L330 107H296ZM303 111H323L321 114H305Z"/>
+    <path d="M305 86H321V90H305ZM310 66H316M311 53H315M311 59H315"/>
+  </g>
+  <use href="#tower" x="391" y="142"/>
+  <use href="#block" x="421" y="162"/>
+  <use href="#block" x="258" y="156"/>
+  <use href="#tower" x="189" y="163"/>
+  <path fill="#e6f1f8" d="M328 275V182H333V173H337V162H352V173H356V182H361V275Z"/>
+  <path d="M333 191V265M339 183V265M345 180V265M351 183V265M357 191V265M338 163V134M351 163V134"/>
+  <use href="#tower" transform="translate(230 209) scale(.8)"/>
+  <use href="#block" transform="translate(359 206) scale(.75)"/>
+  <path fill="#e4eef8" d="M75 275Q131 195 222 236Q235 243 259 275Z"/>
+  <path d="M87 264Q146 213 221 237M124 268Q148 235 198 231M99 250H226M187 254V265M201 254V265M89 260H229"/>
+  <use href="#tree" transform="translate(438 175) scale(1.38)"/>
+  <use href="#tree" transform="translate(381 201) scale(.99)"/>
+  <use href="#tree" transform="translate(330 219) scale(.8)"/>
+  <use href="#tree" transform="translate(281 238) scale(.62)"/>
+  <use href="#tree" transform="translate(241 234) scale(.73)"/>
+  <use href="#tree" transform="translate(181 254) scale(.65)"/>
+  <use href="#tree" transform="translate(90 246) scale(.64)"/>
+  <use href="#tree" transform="translate(49 257) scale(.5)"/>
+  <path d="M222 125q8-1 11 5q3-9 10-10M198 99q7 0 10 5q2-8 9-8M250 89q4-1 8 3q2-6 7-7M369 72q6 0 9 6q3-7 9-7" stroke-width="2"/>
+</svg>
