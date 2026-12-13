@@ -947,9 +947,9 @@ code {
   word-wrap: break-word;
 }
 
-// Transitioning Themes
+// The pet sets its own transforms every frame, including during theme changes.
 html.transition,
-html.transition *,
+html.transition *:not(.fuxiao-bed, .fuxiao-bed *),
 html.transition *:before,
 html.transition *:after {
   transition: all 750ms !important;
@@ -1423,7 +1423,7 @@ ninja-keys::part(ninja-input-wrapper) {
 // highlight-search-term
 ::highlight(search) {
   background-color: var(--global-theme-color);
-  color: var(--global-text-color);
+  color: var(--global-bg-color);
 }
 
 figure.cover {

@@ -30,6 +30,7 @@ function progressBarSetup() {
       progressBar.attr({ value: getCurrentScrollPosition() });
     });
     $(window).on("resize", initializeProgressElement);
+    document.addEventListener("site:page", initializeProgressElement);
   } else {
     resizeProgressBar();
     $(document).on("scroll", resizeProgressBar);

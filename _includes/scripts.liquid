@@ -1,3 +1,14 @@
+{% if site.instant_pages contains page.url %}
+  <script
+    defer
+    src="{{ '/assets/js/navigation.js' | relative_url | bust_file_cache }}"
+    data-paths="{% for path in site.instant_pages %}{{ path | relative_url }} {% endfor %}"
+  ></script>
+  {% if site.bib_search %}
+    <script src="{{ '/assets/js/bibsearch.js' | relative_url | bust_file_cache }}" type="module"></script>
+  {% endif %}
+{% endif %}
+
 <!-- jQuery -->
 <script
   src="{{ site.third_party_libraries.jquery.url.js }}"

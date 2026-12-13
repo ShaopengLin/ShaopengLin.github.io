@@ -189,7 +189,7 @@
       <div class="award_statement">
         {% for award in award_statement %}
           <div>
-            <strong style="color:red;">
+            <strong>
               {{ award }} 🥇
             </strong>
           </div>
@@ -199,7 +199,7 @@
 
     {% if entry.artifact %}
       <div class="artifact">
-        <strong style="color:green;">
+        <strong>
           Artifact Evaluated: {{ entry.artifact }}
         </strong>
       </div>
@@ -337,8 +337,8 @@
           {% if site.enable_publication_badges.google_scholar and entry_has_google_scholar_badge %}
             <a
               href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user={{ site.data.socials.scholar_userid }}&citation_for_view={{ site.data.socials.scholar_userid }}:{{ entry.google_scholar_id }}"
-              aria-label="Google Scholar link"
-              role="button"
+              class="scholar-count"
+              title="View citations on Google Scholar"
             >
               {% assign citation_count = 0 %}
               {% assign scholar_id_key = site.scholar_userid | append: ':' | append: entry.google_scholar_id %}
@@ -358,10 +358,8 @@
                 {% endfor %}
               {% endif %}
 
-              <img
-                src="https://img.shields.io/badge/scholar-{{ citation_count }}-4285F4?logo=googlescholar&labelColor=beige"
-                alt="{{ citation_count }} Google Scholar citations"
-              >
+              <i class="ai ai-google-scholar" aria-hidden="true"></i>
+              {{ citation_count }} {% if citation_count == 1 %}citation{% else %}citations{% endif %}
             </a>
           {% endif %}
           {% if site.enable_publication_badges.inspirehep and entry_has_inspirehep_badge %}

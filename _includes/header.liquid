@@ -2,28 +2,15 @@
   <!-- Nav Bar -->
   <nav id="navbar" class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
     <div class="container">
-      {% if page.permalink != '/' %}
-        <a class="navbar-brand title font-weight-lighter" href="{{ site.baseurl }}/">
-          {% if site.title == 'blank' %}
-            {% if site.first_name %}
-              <span class="font-weight-bold">
-                {{- site.first_name -}}
-              </span>
-            {% endif %}
-            {% if site.middle_name %}
-              {{- site.middle_name -}}
-            {% endif %}
-            {% if site.last_name %}
-              {{- site.last_name -}}
-            {% endif %}
-          {% else %}
-            {{- site.title -}}
-          {% endif %}
-        </a>
-      {% elsif site.enable_navbar_social %}
-        <!-- Social Icons -->
-        <div class="navbar-brand social">{% include social.liquid %}</div>
-      {% endif %}
+      <a class="navbar-brand" href="{{ '/' | relative_url }}">
+        <svg class="tabby" aria-hidden="true" viewBox="0 0 48 42" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path fill="#e0e6ed" d="M6 21Q4 13 7 4Q9 2 17 10Q24 8 31 10Q39 2 41 4Q44 13 42 21C48 32 36 39 24 39S0 32 6 21Z"/>
+          <path fill="#f1bda9" stroke="none" d="M9 16L9 8L15 13ZM39 16L39 8L33 13Z"/>
+          <path fill="#fffaf3" stroke="none" d="M9 32Q17 32 24 25Q31 32 39 32Q34 38 24 38T9 32"/>
+          <path d="M19 10l1 4m4-5v6m5-5-1 4M15 22v2m18-2v2m-13 5q2 2 4-1q2 3 4 1m-5-3h2l-1 1zM9 26l-7-1m7 5-7 2m37-6 7-1m-7 5 7 2"/>
+        </svg>
+        {{ site.first_name }} {{ site.last_name }}
+      </a>
       <!-- Navbar Toggle -->
       <button
         class="navbar-toggler collapsed ml-auto"
@@ -108,7 +95,8 @@
                     {%- assign url = p.url -%}
                   {%- endif %}
                   <a class="nav-link" href="{{ url | relative_url }}">
-                    {{- p.title }}
+                    {% if p.permalink == '/fuxiao/' %}<i class="fa-solid fa-paw" aria-hidden="true"></i>{% endif %}
+                    {{ p.title }}
                     {% if page.url contains p.url %}
                       <span class="sr-only">(current)</span>
                     {% endif %}
@@ -129,9 +117,9 @@
             <!-- Toogle theme mode -->
             <li class="toggle-container">
               <button id="light-toggle" title="Change theme">
-                <i class="ti ti-sun-moon" id="light-toggle-system"></i>
-                <i class="ti ti-moon-filled" id="light-toggle-dark"></i>
-                <i class="ti ti-sun-filled" id="light-toggle-light"></i>
+                <i class="ti ti-moon-stars" id="light-toggle-system"></i>
+                <i class="ti ti-moon" id="light-toggle-dark"></i>
+                <i class="ti ti-sun" id="light-toggle-light"></i>
               </button>
             </li>
           {% endif %}

@@ -50,21 +50,23 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   };
 
+  let timeoutId;
   const updateInputField = () => {
-    const hashValue = decodeURIComponent(window.location.hash.substring(1)); // Remove the '#' character
-    document.getElementById("bibsearch").value = hashValue;
-    filterItems(hashValue);
+    clearTimeout(timeoutId);
+    CSS.highlights?.delete("search");
+    const input = document.getElementById("bibsearch");
+    if (!input) return;
+    input.value = decodeURIComponent(window.location.hash.substring(1));
+    filterItems(input.value);
   };
 
-  // Sensitive search. Only start searching if there's been no input for 300 ms
-  let timeoutId;
-  document.getElementById("bibsearch").addEventListener("input", function () {
-    clearTimeout(timeoutId); // Clear the previous timeout
-    const searchTerm = this.value.toLowerCase();
-    timeoutId = setTimeout(filterItems(searchTerm), 300);
+  document.addEventListener("input", (event) => {
+    if (event.target.id !== "bibsearch") return;
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(() => filterItems(event.target.value.toLowerCase()), 300);
   });
 
-  window.addEventListener("hashchange", updateInputField); // Update the filter when the hash changes
-
-  updateInputField(); // Update filter when page loads
+  window.addEventListener("hashchange", updateInputField);
+  document.addEventListener("site:page", updateInputField);
+  updateInputField();
 });

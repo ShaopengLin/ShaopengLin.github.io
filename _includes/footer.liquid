@@ -1,8 +1,12 @@
 {% capture footer_contents %}
-  &copy; Copyright {{ site.time | date: '%Y' }}
+  &copy; {{ site.time | date: '%Y' }}
   {{ site.first_name }}
   {{ site.middle_name }}
-  {{ site.last_name }}. {{ site.footer_text }}
+  {{ site.last_name }}.
+  <span class="credits">
+    {{ site.footer_text }}
+    {% unless page.hide_photo_credit %}{{ site.photo_credit }}{% endunless %}
+  </span>
   {% if site.impressum_path %}
     <a href="{{ site.url }}{{ site.baseurl }}{{ site.impressum_path }}">Impressum</a>.
   {% endif %}
@@ -16,6 +20,7 @@
     <div class="container mt-0">
       {{ footer_contents }}
     </div>
+    {% include fuxiao.liquid %}
   </footer>
 {% else %}
   <footer class="sticky-bottom mt-5" role="contentinfo">
@@ -27,4 +32,5 @@
       {{ footer_contents }}
     </div>
   </footer>
+  {% include fuxiao.liquid %}
 {% endif %}

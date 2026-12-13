@@ -1,52 +1,50 @@
 ---
 layout: default
 ---
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-        {% if site.chinese_name and site.chinese_name != empty %}
-          <span class="chinese-name" lang="zh-Hans">{{ site.chinese_name | escape }}</span>
-        {% endif %}
-      {% else %}
-        {{ site.title }}
-      {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
-  </header>
-
-  <article>
-    {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
+<div class="post about">
+  <header class="profile-banner">
+    <div class="container">
+      <div class="profile-intro">
+        <h1 class="post-title">
+          {{ site.first_name }} {{ site.middle_name }} {{ site.last_name }}
+          {% if site.chinese_name and site.chinese_name != empty %}
+            <span class="chinese-name" lang="zh-Hans">{{ site.chinese_name | escape }}</span>
           {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-            cache_bust=true
-          %}
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
+        </h1>
+        <p class="profile-role">{{ page.role }}</p>
+        <p class="affiliation">{{ page.subtitle }}</p>
+        <div class="profile-contact">
+          <a href="mailto:{{ site.data.socials.email | encode_email }}"><i class="ti ti-mail" aria-hidden="true"></i>{{ site.data.socials.email | escape }}</a>
+          <a href="{{ page.profile.office_url }}"><i class="ti ti-map-pin" aria-hidden="true"></i>{{ page.profile.office }}</a>
+        </div>
+        {% if site.enable_navbar_social %}
+          <div class="profile-links">{% include social.liquid profile=true %}</div>
         {% endif %}
       </div>
-    {% endif %}
+      {% if page.profile.image %}
+        <div class="portrait">
+          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+          {% capture name %}{{ site.first_name }} {{ site.last_name }}{% endcapture %}
+          {% include figure.liquid loading="eager" path=profile_image_path class="portrait-photo" sizes="260px" alt=name cache_bust=true %}
+          <a class="kitten-snapshot" href="{{ '/fuxiao/' | relative_url }}" aria-label="Meet FuXiao" title="Meet FuXiao">
+            <img src="{{ '/assets/img/fuxiao/on-the-scratcher.jpg' | relative_url }}" alt="FuXiao, our gray tabby kitten">
+            <span>FuXiao</span>
+            <svg viewBox="0 0 24 22" width="16" aria-hidden="true">
+              <path d="M12 20C-9 7 6 -5 12 7C22 -5 30 7 12 20Z" fill="#f1b59e" stroke="#b16d58" stroke-width="1.6"/>
+            </svg>
+          </a>
+        </div>
+      {% endif %}
+    </div>
+  </header>
 
-    <div class="clearfix">{{ content }}</div>
+  <article class="container">
+    <div class="bio">{{ content }}</div>
 
     <!-- News -->
     {% if page.announcements and page.announcements.enabled %}
       <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>
+        News <a href="{{ '/news/' | relative_url }}">All news <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
       </h2>
       {% include news.liquid limit=true %}
     {% endif %}
@@ -62,7 +60,7 @@ layout: default
     <!-- Selected papers -->
     {% if page.selected_papers %}
       <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Selected Publications</a>
+        Selected Publications <a href="{{ '/publications/' | relative_url }}">All publications <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
       </h2>
       {% include selected_papers.liquid %}
     {% endif %}

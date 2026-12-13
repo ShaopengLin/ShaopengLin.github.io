@@ -1,5 +1,5 @@
 // add bootstrap classes to tables
-$(document).ready(function () {
+function setupTables() {
   $("table").each(function () {
     if (determineComputedTheme() == "dark") {
       $(this).addClass("table-dark");
@@ -21,4 +21,7 @@ $(document).ready(function () {
       $(this).addClass("table-hover");
     }
   });
-});
+}
+
+$(document).ready(setupTables);
+document.addEventListener("site:page", setupTables);

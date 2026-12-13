@@ -1,0 +1,220 @@
+.fuxiao-bed {
+  position: fixed;
+  z-index: 1030;
+  left: 16px;
+  bottom: 10px;
+  width: clamp(96px, 50vw - 525px, 148px);
+  border-radius: 12px;
+}
+
+.fuxiao-bed:focus-visible {
+  outline: 3px solid var(--global-theme-color);
+  outline-offset: 2px;
+}
+
+/* Keep the link on the mat while the cat walks outside it. */
+#fuxiao {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+  user-select: none;
+}
+
+footer.fixed-bottom .fuxiao-bed {
+  position: absolute;
+  bottom: 100%;
+  margin-bottom: 10px;
+}
+
+#fuxiao:not(.is-awake),
+#fuxiao.is-awake .fx-pet {
+  filter: drop-shadow(0 2px 2px #1c142333);
+}
+
+#fuxiao .fx-head {
+  transform: translateY(5px) rotate(8deg);
+}
+
+#fuxiao .fx-awake,
+#fuxiao.is-awake .fx-nap {
+  display: none;
+}
+
+#fuxiao.is-awake .fx-awake {
+  display: inline;
+}
+
+#fuxiao.is-awake .fx-head {
+  transform: rotate(var(--fx-tilt));
+}
+
+#fuxiao .fx-facing,
+#fuxiao .fx-turn {
+  transform-origin: 80px 56px;
+}
+
+#fuxiao.faces-left .fx-facing,
+#fuxiao.faces-left .fx-turn {
+  transform: scaleX(-1);
+}
+
+#fuxiao.faces-left .fx-neck {
+  transform: translate(59px, 48px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #fuxiao .fx-turn,
+  #fuxiao .fx-neck,
+  #fuxiao .fx-head {
+    transition: transform 180ms ease-in-out;
+  }
+
+  #fuxiao .fx-breathe {
+    transform-origin: 60px 68px;
+    animation: fx-breathe 3.4s ease-in-out infinite;
+  }
+
+  #fuxiao .fx-dream {
+    animation: fx-dream 3.4s ease-out infinite;
+  }
+
+  #fuxiao .fx-blink {
+    transform-origin: 0 2px;
+    animation: fx-blink 3.7s infinite;
+  }
+
+  #fuxiao .fx-tail {
+    transform-origin: 53px 72px;
+    animation: fx-swish 1.1s ease-in-out infinite alternate;
+  }
+
+  #fuxiao.is-moving .fx-stride {
+    animation: fx-step var(--fx-stride) linear infinite;
+  }
+
+  #fuxiao.is-moving .fx-other {
+    animation-delay: var(--fx-half-step);
+  }
+
+  #fuxiao.is-moving .fx-neck {
+    animation: fx-bob var(--fx-stride) ease-in-out infinite;
+  }
+}
+
+@keyframes fx-breathe {
+  50% {
+    transform: scaleY(1.08);
+  }
+}
+
+@keyframes fx-dream {
+  0% {
+    opacity: 0;
+    transform: translate(-3px, 9px);
+  }
+  30%,
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(5px, -5px);
+  }
+}
+
+@keyframes fx-blink {
+  0%,
+  92%,
+  98%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.05);
+  }
+}
+
+@keyframes fx-swish {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes fx-step {
+  0%,
+  100% {
+    transform: translateX(13px);
+  }
+  50% {
+    transform: translateX(-13px);
+  }
+  75% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes fx-bob {
+  25%,
+  75% {
+    translate: 0 -3px;
+  }
+  50% {
+    translate: 0 0;
+  }
+}
+
+/* Reserve space in the footer when the bed won't fit beside the article. */
+@media screen and (max-width: 1242px) {
+  footer.fixed-bottom {
+    display: flex;
+    align-items: center;
+    min-height: 60px;
+    padding-left: 84px;
+  }
+
+  footer.fixed-bottom .fuxiao-bed {
+    width: 74px;
+    left: 6px;
+    bottom: 50%;
+    margin-bottom: 0;
+    transform: translateY(50%);
+  }
+
+  body:not(.sticky-bottom-footer) {
+    padding-bottom: var(--fx-clearance, 100px);
+  }
+}
+
+@media print {
+  .fuxiao-bed {
+    display: none;
+  }
+}
+
+.fuxiao-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+
+  a {
+    border-radius: 0.6rem;
+    cursor: zoom-in;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    border-radius: inherit;
+  }
+
+  @media (max-width: 575px) {
+    grid-template-columns: 1fr;
+  }
+}

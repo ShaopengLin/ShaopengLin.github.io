@@ -1,6 +1,5 @@
 // create element for copy button in code blocks
-var codeBlocks = document.querySelectorAll("pre");
-codeBlocks.forEach(function (codeBlock) {
+function addCopyButton(codeBlock) {
   if (
     (codeBlock.querySelector("pre:not(.lineno)") || codeBlock.querySelector("code")) &&
     codeBlock.querySelector("code:not(.language-chartjs)") &&
@@ -53,4 +52,11 @@ codeBlocks.forEach(function (codeBlock) {
     wrapper.append(codeBlock);
     wrapper.append(copyButton);
   }
-});
+}
+
+function setupCopyButtons() {
+  document.querySelectorAll("pre").forEach(addCopyButton);
+}
+
+setupCopyButtons();
+document.addEventListener("site:page", setupCopyButtons);
